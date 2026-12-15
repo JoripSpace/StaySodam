@@ -21,6 +21,30 @@ async function load(key){
  return (await res.json()).data
 }
 function unavailable(target){$(target).textContent='지금은 정보를 불러올 수 없습니다. 잠시 후 다시 확인해 주세요.'}
+function track(list,items){
+ const arrows=list.parentElement.querySelector('.arrows'),filter=list.dataset.filter&&$('#'+list.dataset.filter)
+ const fit=()=>{if(arrows)arrows.hidden=list.scrollWidth<=list.clientWidth+1}
+ if(arrows){
+  addEventListener('resize',fit)
+  ;[...arrows.children].forEach((b,i)=>b.onclick=()=>list.scrollBy({left:(i?1:-1)*list.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))
+ }
+ const kinds=[...new Set(items.map(i=>i.category).filter(Boolean))]
+ if(filter&&kinds.length>1){
+  filter.replaceChildren(...['전체',...kinds].map((kind,k)=>{
+   const b=node('button',kind)
+   b.type='button'
+   b.setAttribute('aria-pressed',!k)
+   b.onclick=()=>{
+    for(const other of filter.children)other.setAttribute('aria-pressed',other===b)
+    ;[...list.children].forEach((box,i)=>box.hidden=k&&items[i].category!==kind)
+    list.scrollLeft=0;fit()
+   }
+   return b
+  }))
+  filter.hidden=false
+ }
+ fit()
+}
 for(const list of document.querySelectorAll('[data-board]')){
  const key=list.dataset.board
  load(key).then(items=>{
@@ -42,6 +66,7 @@ for(const list of document.querySelectorAll('[data-board]')){
    if(fold)box.append(contents)
    list.append(box)
   })
+  track(list,items)
  }).catch(()=>{list.parentElement.hidden=true})
 }
 
