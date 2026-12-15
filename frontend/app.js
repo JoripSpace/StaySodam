@@ -45,7 +45,7 @@ for(const list of document.querySelectorAll('[data-board]')){
  }).catch(()=>{list.parentElement.hidden=true})
 }
 
-const demo=false
+const demo=true
 const money=n=>n.toLocaleString('ko-KR')+'원'
 const endpoint=api+'bookings'
 async function calendar(){
