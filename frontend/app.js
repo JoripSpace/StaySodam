@@ -96,7 +96,7 @@ async function calendar(){
    const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':crypto.randomUUID()},body:JSON.stringify({product:room.slug,version:room.version,date:selected,quantity:1,consent:true,customer:Object.fromEntries(new FormData(e.target))})})
    const result=await r.json()
    await draw()
-   $('#feedback').textContent=r.ok&&result.ok?(demo?'가상 예약이 접수되었습니다. 실제 숙박은 불가능합니다.':'예약번호 '+result.number+' · 예약금 '+money(result.amount)+' · '+settings.bank.name+' '+settings.bank.account+' '+settings.bank.holder):'예약이 접수되지 않았습니다. 날짜와 입력 내용을 확인해 주세요.'
+   $('#feedback').textContent=r.ok&&result.ok?(demo?'예약 신청이 접수되었습니다.':'예약번호 '+result.number+' · 예약금 '+money(result.amount)+' · '+settings.bank.name+' '+settings.bank.account+' '+settings.bank.holder):'예약이 접수되지 않았습니다. 날짜와 입력 내용을 확인해 주세요.'
   }catch{unavailable('#feedback')}finally{btn.disabled=false}
  }
  await draw()
