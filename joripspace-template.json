@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "slug": "stay-sodam",
+  "name": "소담 한옥",
+  "version": "1.0.0",
+  "description": "경주의 작은 마당, 하루 한 팀을 위한 독채",
+  "category": "travel",
+  "source_root": ".",
+  "default_ref": "main",
+  "manifest_path": "joripspace-template.json"
+}
