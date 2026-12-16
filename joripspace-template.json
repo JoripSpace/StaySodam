@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
+  "template_id": "template_863a6cc611cb7ddd9767079a",
   "slug": "stay-sodam",
   "name": "소담 한옥",
   "version": "1.0.0",
-  "description": "경주의 작은 마당, 하루 한 팀을 위한 독채",
-  "category": "travel",
+  "description": "공간과 객실 소개, 이용 안내, 예약 달력과 예약 신청을 갖춘 한옥 스테이 홈페이지 템플릿입니다.",
+  "category": "business",
   "source_root": ".",
   "default_ref": "main",
   "manifest_path": "joripspace-template.json"
