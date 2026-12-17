@@ -1,7 +1,7 @@
 export const cmsConfig = {
   id: 'stay-sodam',
-  name: 'SODAM · JoripCMS',
-  adminTitle: 'SODAM · JoripCMS',
+  name: 'JORIP STAY · JoripCMS',
+  adminTitle: 'JORIP STAY · JoripCMS',
   adminDescription: '홈페이지 운영 및 콘텐츠 관리',
   adminBaseUrl: 'https://stay-sodam.joripspace.run/admin',
   emailDomain: 'stay-sodam.joripspace.run',
