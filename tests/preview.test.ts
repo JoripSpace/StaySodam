@@ -39,7 +39,16 @@ test('체험판 접수, 조회 권한, 중복 예약 방지 및 자정 초기화
  if(stay)assert.equal((await call(path,data)).status,409)
  const admin=await call(stay?'/admin/shop/bookings/schedule?date='+date:'/admin/shop/orders')
  assert.equal(admin.status,200,admin.headers.get('location')||'관리자')
- assert.ok((await admin.text()).includes(q('SELECT order_number FROM orders').order_number))
+ const html=await admin.text()
+ const number=q('SELECT order_number FROM orders').order_number
+ if(stay){
+   assert.ok(!html.includes(number))
+   const href=html.match(/href="([^"]+slotProduct=[^"]+)">주문 1건 보기/)?.[1]
+   assert.ok(href)
+   const orders=await call(href.replaceAll('&amp;', '&'))
+   assert.equal(orders.status,200)
+   assert.ok((await orders.text()).includes(number))
+ }else assert.ok(html.includes(number))
  sqlite.exec('UPDATE preview_orders SET created_at=1')
  }
  const reset=await app.request('https://joripspace-cron.internal/jobs/cleanup',{method:'POST'},env,ctx)
